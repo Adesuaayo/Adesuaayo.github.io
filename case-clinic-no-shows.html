@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cutting clinic no-shows and recovering capacity | Ayomitan Adesua</title>
+<meta name="description" content="One outpatient appointment in five is never used. Which appointments get a reminder, on a fixed budget, and what that recovers.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="wordmark" href="index.html">Ayomitan&nbsp;Adesua</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html#cases">Cases</a>
+      <a href="index.html#method">Method</a>
+      <a href="index.html#about">About</a>
+      <a href="https://github.com/Adesuaayo">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="case-head">
+    <div class="wrap">
+      <p class="backlink"><a href="index.html#cases">&larr; All cases</a></p>
+      <div class="prose">
+        <p class="eyebrow">Healthcare operations</p>
+        <h1>One in five booked clinic appointments is never used.</h1>
+        <p class="lede">An outpatient clinic misses 20.2 percent of its appointments. The
+        obvious explanation is the patients. It is not: it is how far ahead the appointment
+        was booked. And the reminder data appears to say that reminders make attendance
+        worse, which is the trap this case is really about.</p>
+      </div>
+      <ul class="keyfacts">
+        <li><span class="k">The decision</span>Which appointments get a reminder, on a fixed budget, and what that recovers</li>
+        <li><span class="k">Who decides</span>Director of Outpatient Operations</li>
+        <li><span class="k">Data</span>110,516 appointments, 62,296 patients, 41 days in 2016, Vitoria, Brazil</li>
+        <li><span class="k">Stack</span>SQL (DuckDB), Python, logistic regression, Excel, Power BI</li>
+      </ul>
+      <div class="btn-row" style="margin-top:28px;">
+        <a class="btn" href="https://github.com/Adesuaayo/clinic-no-show-capacity-recovery">Full write-up on GitHub</a>
+        <a class="btn ghost" href="https://github.com/Adesuaayo/clinic-no-show-capacity-recovery/blob/main/dashboard/clinic_no_show_dashboard.pdf">Power BI report, 5 pages</a>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="prose body-copy">
+
+        <h2>What the clinic is actually losing</h2>
+        <p>22,311 of 110,516 appointments were missed. Converted into the unit an operations
+        director manages, that is <strong>66,141 clinical hours a year</strong> of time that was
+        booked, staffed and then unused. Framing it as a percentage invites a shrug. Framing it
+        as hours makes it a capacity problem with a budget attached.</p>
+
+        <h2>Lead time, not demographics</h2>
+        <p>The strongest signal in the data is how far ahead the appointment was booked. A
+        same-day appointment is missed <strong>4.6 percent</strong> of the time. One booked more
+        than two weeks out is missed <strong>32.7 percent</strong> of the time, a sevenfold
+        difference across a variable the clinic controls directly. Age, sex and the recorded
+        conditions move the number far less.</p>
+      </div>
+
+      <figure class="shot">
+        <img src="images/case2-page-1.png" width="3075" height="1763" alt="Dashboard page 1: no-show rate, hours lost, and no-show rate by booking lead time">
+        <figcaption>Page 1 of 5. Where the capacity goes, and the lead-time gradient underneath it.</figcaption>
+      </figure>
+
+      <div class="prose body-copy">
+        <h2>The trap</h2>
+        <p>Compare patients who received an SMS reminder against those who did not, and the
+        reminder group misses <strong>10.9 percentage points more often</strong>. Taken at face
+        value, that is an argument for cancelling the reminder programme.</p>
+        <p>It is an artefact of how reminders are assigned. Reminders are not sent on
+        short-notice bookings, and short-notice bookings are the ones patients keep. So lead
+        time drives both the reminder and the outcome, which is the textbook setup for a
+        confound. Comparing within lead-time bands, reminder recipients attend more often in
+        every single band: <strong>2.8, 5.7, 7.1 and 7.3 percentage points better</strong>, all
+        significant. Adjusted odds ratio <strong>0.78 (95 percent CI 0.75 to 0.81)</strong>.</p>
+
+        <p class="pull">Acting on the unadjusted number would mean switching off a programme
+        that works.</p>
+      </div>
+
+      <figure class="shot">
+        <img src="images/case2-page-2.png" width="3075" height="1763" alt="Dashboard page 2: the naive SMS gap against the within-band comparison">
+        <figcaption>Page 2 of 5. The same comparison before and after adjusting for lead time.</figcaption>
+      </figure>
+
+      <div class="prose body-copy">
+        <h2>Who to target</h2>
+        <p>A model ranks bookings by risk, built so history features see only each
+        appointment's own past rather than the whole patient record. It discriminates at
+        <strong>AUC 0.73</strong>, which is useful for ordering a queue and useless for
+        predicting an individual, and I treat it as the former.</p>
+        <p>What the decision consumes is not the score but the concentration. The riskiest
+        20 percent of bookings carry <strong>37.3 percent of all the misses</strong>, a miss
+        rate of 37.7 percent against a 20.2 percent baseline. Sharper still, the bookings that
+        combine a prior missed appointment with a long lead time are <strong>4.2 percent of
+        volume and 9.8 percent of the misses</strong>, missing at 46.5 percent.</p>
+      </div>
+
+      <figure class="shot">
+        <img src="images/case2-page-3.png" width="3075" height="1763" alt="Dashboard page 3: risk deciles and the highest risk patient segments">
+        <figcaption>Page 3 of 5. Risk deciles, and the segment worth a phone call.</figcaption>
+      </figure>
+
+      <div class="prose body-copy">
+        <h2>The recommendation, and the honest part</h2>
+        <p>Send SMS reminders broadly, since they are close to free, and reserve staffed
+        confirmation calls for that 4.2 percent tier. Targeting that way returns
+        <strong>4.3 times</strong> the programme cost, roughly <strong>R$540,000 net a
+        year</strong>. Phoning everyone in the top risk quintile instead returns 1.3 times,
+        because most of that quintile would have come anyway.</p>
+        <p>The thing I cannot do with this data is tell you how well a reminder works.
+        Assignment was not random, and no amount of adjustment turns an observational dataset
+        into a trial. So rather than claim an effect, the analysis asks how large an effect
+        would have to be for the programme to pay for itself. The answer is
+        <strong>1.3 percentage points</strong>. Published reminder trials sit above that, so
+        the recommendation holds across the whole range of the thing I could not measure, and
+        the dashboard lets the director set that number herself and watch the return move.</p>
+      </div>
+
+      <figure class="shot">
+        <img src="images/case2-page-4.png" width="3075" height="1763" alt="Dashboard page 4: costed options with a what-if sensitivity slider">
+        <figcaption>Page 4 of 5. Costed options, with the reminder effect as an adjustable input.</figcaption>
+      </figure>
+
+      <div class="prose body-copy">
+        <h2>Limitations</h2>
+        <ol>
+          <li>41 days of data from a single clinic in 2016. Seasonality cannot be assessed at all.</li>
+          <li>Reminders were not randomly assigned, which is why no causal effect is claimed anywhere.</li>
+          <li>No appointment type and no clinician, so a missed physiotherapy slot and a missed consultation are valued identically.</li>
+          <li>The cost of an empty slot is an estimate, not the clinic's own finance figure. It sits in one editable cell.</li>
+          <li>The data records that a reminder was sent, never that it was received or read.</li>
+          <li>Three hypotheses were tested, chosen for what the recommendation rests on and not registered in advance. That choice is stated in the write-up rather than hidden.</li>
+        </ol>
+      </div>
+
+      <figure class="shot">
+        <img src="images/case2-page-5.png" width="3075" height="1763" alt="Dashboard page 5: method and limitations">
+        <figcaption>Page 5 of 5. Method and limitations, on the report rather than in a footnote.</figcaption>
+      </figure>
+
+      <div class="prose body-copy">
+        <h2>Read more</h2>
+        <ul>
+          <li><a href="https://github.com/Adesuaayo/clinic-no-show-capacity-recovery">The repository</a>, with the SQL warehouse, the Python pipeline and the Excel cost model</li>
+          <li><a href="https://github.com/Adesuaayo/clinic-no-show-capacity-recovery/blob/main/docs/business_brief.md">The business brief</a>, written before the analysis</li>
+          <li><a href="https://github.com/Adesuaayo/clinic-no-show-capacity-recovery/blob/main/docs/hypotheses.md">The hypothesis document</a>, with the full test statistics</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <span>Ayomitan Adesua</span>
+    <span><a href="index.html#cases">All cases</a></span>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reducing cost to serve in e-commerce logistics | Ayomitan Adesua</title>
+<meta name="description" content="Freight looked like the problem. The delivery promise was. Which lever to fund, in what order, and for how much return.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="wordmark" href="index.html">Ayomitan&nbsp;Adesua</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html#cases">Cases</a>
+      <a href="index.html#method">Method</a>
+      <a href="index.html#about">About</a>
+      <a href="https://github.com/Adesuaayo">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="case-head">
+    <div class="wrap">
+      <p class="backlink"><a href="index.html#cases">&larr; All cases</a></p>
+      <div class="prose">
+        <p class="eyebrow">E-commerce logistics</p>
+        <h1>Freight looked like the problem. The promise was the problem.</h1>
+        <p class="lede">A marketplace charges customers freight at 16.6 percent of item value
+        and bears the consequences of slow delivery. That makes freight look like the
+        cost-recovery opportunity. It is not where the money is, and the obvious fix to the
+        real problem makes things measurably worse.</p>
+      </div>
+      <ul class="keyfacts">
+        <li><span class="k">The decision</span>Which lanes, sellers and product classes to intervene on next quarter, with which lever on each, ranked by expected value</li>
+        <li><span class="k">Who decides</span>Head of Logistics</li>
+        <li><span class="k">Data</span>97,300 orders after cleaning, 3,095 sellers, Jan 2017 to Aug 2018, all Brazilian states</li>
+        <li><span class="k">Stack</span>SQL (DuckDB), Python (pandas, statsmodels, scikit-learn), Excel, Power BI</li>
+      </ul>
+      <div class="btn-row" style="margin-top:28px;">
+        <a class="btn" href="https://github.com/Adesuaayo/cost-to-serve-ecommerce-logistics">Full write-up on GitHub</a>
+        <a class="btn ghost" href="https://github.com/Adesuaayo/cost-to-serve-ecommerce-logistics/blob/main/07-dashboard/cost-to-serve-dashboard.pdf">Power BI report, 4 pages</a>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="prose body-copy">
+
+        <h2>The promise is padded, and still missed</h2>
+        <p>The delivery promise runs <strong>11.81 days longer</strong> than the 12.5-day actual
+        delivery time, and is still missed one time in twelve. A padded promise that fails
+        anyway looks like an easy win: tighten it.</p>
+        <p>Tightening it uniformly is the wrong move. Cutting three days off every lane takes
+        lateness from <strong>8.1 percent up to 13.1 percent</strong>, because the padding is
+        not slack, it is cover for how much lanes vary. Setting the promise per lane at the
+        95th percentile of that lane's own history cuts lateness to <strong>5.0
+        percent</strong> instead, while actually shortening the promise on 42 of 100 lanes. The
+        customer gets a quicker date and the marketplace misses fewer of them.</p>
+      </div>
+
+      <figure class="shot">
+        <img src="images/case1-page-2.png" width="3075" height="1763" alt="Dashboard page 2: lanes and the delivery promise">
+        <figcaption>Page 2 of 4. Lane variance, and what a per-lane promise does to it.</figcaption>
+      </figure>
+
+      <div class="prose body-copy">
+        <h2>Lateness damage is a cliff, not a slope</h2>
+        <p>Poor reviews run at <strong>9.2 percent when an order arrives on time and 62.4
+        percent when it is late</strong>, a relative risk of 6.75. One day late nearly triples
+        the poor-review rate. That shape matters for where the budget goes: there is no
+        gentle penalty region to trade against, so preventing the first day of lateness is
+        worth far more than shaving days off orders that are already late.</p>
+
+        <h2>The seller leg carries the failure</h2>
+        <p>The seller's own dispatch step is 22 percent of the clock and most of the breakage.
+        A missed dispatch deadline multiplies the odds of a late delivery by
+        <strong>4.71 (95 percent CI 4.45 to 4.98)</strong>, while doubling the delivery distance
+        barely moves them. The top 100 sellers account for <strong>54.3 percent of all
+        breaches</strong>, so enforcement has a short, nameable target list.</p>
+      </div>
+
+      <figure class="shot">
+        <img src="images/case1-page-3.png" width="3075" height="1763" alt="Dashboard page 3: seller dispatch enforcement">
+        <figcaption>Page 3 of 4. Dispatch breaches concentrated in a short seller list.</figcaption>
+      </figure>
+
+      <div class="prose body-copy">
+        <h2>Where freight is not</h2>
+        <p>Distance, weight and item count explain 47 percent of freight variation, and the
+        lanes sitting above that model account for <strong>2.12 percent of freight
+        spend</strong>. Renegotiation is a real lever but a small one, which is the opposite of
+        where the 16.6 percent headline points.</p>
+
+        <h2>The finding I reported rather than used</h2>
+        <p>Split shipments appear <strong>1.4 percent late against 8.2 percent</strong> for
+        everything else, yet carry a <strong>47 percent poor-review rate against 13
+        percent</strong>. Faster, rarely late and rated far worse is not operationally
+        possible. The delivery date records the first parcel to arrive, not the last, so split
+        shipments look punctual by construction.</p>
+        <p>Their lateness is excluded from every timing conclusion in the case. The finding is
+        reported rather than used, because an artefact that produces a clean result is more
+        dangerous than one that produces a messy one.</p>
+
+        <p class="pull">An artefact that produces a clean result is more dangerous than one
+        that produces a messy one.</p>
+
+        <h2>The recommendation</h2>
+        <p>Four levers, ranked by expected value, each with a cost, an owner and a
+        verification metric.</p>
+        <ol>
+          <li><strong>Per-lane delivery promise</strong>, shortening lanes first. 1,697 fewer late orders a year. High confidence, measured.</li>
+          <li><strong>Dispatch enforcement on the top 100 sellers.</strong> 564 fewer late orders and 300 fewer poor reviews. High confidence on the effect, low on the money.</li>
+          <li><strong>Freight renegotiation on 16 north-east lanes.</strong> 28,224 BRL. High confidence on the number, low on whether it is recoverable.</li>
+          <li><strong>Size peak capacity against March</strong>, which runs at 2.63 times the average late rate.</li>
+        </ol>
+      </div>
+
+      <figure class="shot">
+        <img src="images/case1-page-4.png" width="3075" height="1763" alt="Dashboard page 4: method and limitations">
+        <figcaption>Page 4 of 4. Method and limitations, carried on the report itself.</figcaption>
+      </figure>
+
+      <div class="prose body-copy">
+        <h2>Limitations</h2>
+        <ol>
+          <li>Freight is the amount charged to the customer, not the carrier's cost. It is used throughout as a proxy for cost to serve.</li>
+          <li>Carrier identity is absent, so renegotiation can only land at lane level.</li>
+          <li>No returns, refunds or service-contact costs exist in the data, so the cost of a late order is understated and every recommendation is worth more than modelled.</li>
+          <li>Repeat purchasing is near absent, about 3 percent of customers, so review damage is valued with a published benchmark rather than measured in this business. This is the weakest number in the case and it sits in one editable cell of the Excel model.</li>
+          <li>Lane percentiles are computed in sample. In production the promise should be set from a trailing 90-day window, refreshed monthly.</li>
+          <li>Promise rules cover the 100 lanes with 50 or more orders, not the long tail.</li>
+        </ol>
+
+        <h2>Read more</h2>
+        <ul>
+          <li><a href="https://github.com/Adesuaayo/cost-to-serve-ecommerce-logistics">The repository</a>, with the SQL build, the notebooks and the Excel scenario model</li>
+          <li><a href="https://github.com/Adesuaayo/cost-to-serve-ecommerce-logistics/blob/main/01-brief/stage-1-business-brief.md">The business brief</a>, written before the analysis</li>
+          <li><a href="https://github.com/Adesuaayo/cost-to-serve-ecommerce-logistics/blob/main/03-data-clean/CLEANING-LOG.md">The cleaning log</a>, every rule with its row count</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <span>Ayomitan Adesua</span>
+    <span><a href="index.html#cases">All cases</a></span>
+  </div>
+</footer>
+
+</body>
+</html>

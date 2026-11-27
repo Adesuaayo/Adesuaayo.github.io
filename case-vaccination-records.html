@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home-based vaccination records in Nigeria | Ayomitan Adesua</title>
+<meta name="description" content="Only 42.7 percent of Nigerian children aged 12 to 35 months had a vaccination card seen. Cards never issued outweigh cards lost, which changes where the intervention goes.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="wordmark" href="index.html">Ayomitan&nbsp;Adesua</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html#cases">Cases</a>
+      <a href="index.html#method">Method</a>
+      <a href="index.html#about">About</a>
+      <a href="https://github.com/Adesuaayo">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="case-head">
+    <div class="wrap">
+      <p class="backlink"><a href="index.html#cases">&larr; All cases</a></p>
+      <div class="prose">
+        <p class="eyebrow">Public health</p>
+        <h1>A missing vaccination card is usually a missing vaccination.</h1>
+        <p class="lede">Most children's immunisation histories in Nigeria cannot be verified
+        from a document. The usual assumption is that cards get lost at home. In the 2024
+        national survey, more were never issued at all, which moves the intervention from
+        household education to clinic supply.</p>
+      </div>
+      <ul class="keyfacts">
+        <li><span class="k">The question</span>Which gap to close first so children's vaccination records stop going missing: cards never issued, cards lost at home, or the states where both fail</li>
+        <li><span class="k">Data</span>Nigeria Demographic and Health Survey 2024, children aged 12 to 35 months, survey-weighted</li>
+        <li><span class="k">Stack</span>R (survey-weighted estimation, Rao-Scott tests, multilevel models), Python</li>
+        <li><span class="k">Type of work</span>Research-grade survey analysis rather than a costed business case</li>
+      </ul>
+      <div class="btn-row" style="margin-top:28px;">
+        <a class="btn" href="https://github.com/Adesuaayo/ndhs2024-home-based-records">Analysis code on GitHub</a>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="prose body-copy">
+
+        <h2>What the survey shows</h2>
+        <p>Only <strong>42.7 percent</strong> of children aged 12 to 35 months had a vaccination
+        card seen by the interviewer. That is the share of the country's young children whose
+        immunisation history can be checked against a document rather than taken from a
+        caregiver's memory.</p>
+      </div>
+
+      <figure class="shot chart">
+        <img src="images/case3-card-status.svg" width="760" height="266" alt="Bar chart: card seen 42.7 percent, card never issued 35.6 percent, card issued but lost 15.4 percent">
+        <figcaption>Survey-weighted estimates, Nigeria DHS 2024, children aged 12 to 35 months.</figcaption>
+      </figure>
+
+      <div class="prose body-copy">
+        <h2>Why the direction matters</h2>
+        <p>Cards never issued (<strong>35.6 percent</strong>) outweigh cards issued and then
+        lost (<strong>15.4 percent</strong>). Those two findings point at completely different
+        programmes. Lost cards are a household problem, addressed with replacement cards,
+        reminders and caregiver education. Cards never issued is a supply and process problem
+        at the point of contact, addressed with stock, printing and whatever is stopping staff
+        issuing one.</p>
+        <p>Most of the published framing assumes the first. The data says the larger share is
+        the second, so a programme built around caregiver education would be aimed at the
+        smaller half of the problem.</p>
+
+        <p class="pull">Cards never issued outweigh cards lost. The gap starts at the clinic,
+        not in the home.</p>
+
+        <h2>The record and the vaccination are the same problem</h2>
+        <p><strong>96.8 percent</strong> of children who never had a card were zero-dose. A
+        missing document is therefore a very poor proxy for a documentation failure: in almost
+        every case the child had also not been vaccinated. That reframes the card from a
+        record-keeping artefact into a marker of contact with the health system at all.</p>
+        <p>Antenatal care is where that contact begins. Any antenatal visit cuts the odds of a
+        child never receiving a card by <strong>57 to 71 percent</strong>, which puts the
+        leverage point earlier than the immunisation visit itself.</p>
+
+        <h2>The methodological part</h2>
+        <p>The analysis does not take a reported dose at face value. Every reported vaccine
+        dose is traced to its source of evidence: a date written on the card, a mark on the
+        card without a date, or caregiver recall with no document at all. Zero-dose status is
+        then computed under alternative definitions, so the headline figure can be tested
+        against how strictly you choose to count.</p>
+        <p>Estimates are survey-weighted throughout, with Rao-Scott tests and logit confidence
+        intervals, because the DHS sample is clustered and stratified and treating it as a
+        simple random sample would understate every standard error.</p>
+
+        <h2>Limitations</h2>
+        <ol>
+          <li>Cross-sectional. Nothing here establishes that antenatal contact causes a card to be issued, only that the two travel together.</li>
+          <li>"Card seen" depends on a card being produced during the interview, so it is a floor on documentation rather than an exact measure of it.</li>
+          <li>Doses resting on caregiver recall carry recall error in both directions, which is the reason the evidence-source breakdown exists at all.</li>
+          <li>The survey measures whether a card exists, never why a particular clinic did not issue one. The supply explanation is an inference from the pattern, not a measurement.</li>
+        </ol>
+
+        <h2>Read more</h2>
+        <ul>
+          <li><a href="https://github.com/Adesuaayo/ndhs2024-home-based-records">The analysis code</a>, with the R and Python pipeline and a reproducible run script</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <span>Ayomitan Adesua</span>
+    <span><a href="index.html#cases">All cases</a></span>
+  </div>
+</footer>
+
+</body>
+</html>
