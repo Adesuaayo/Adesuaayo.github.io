@@ -137,10 +137,15 @@ strong { font-weight: 600; }
 .result:hover .figure { color: var(--teal); }
 .result:hover .where { color: var(--rust); }
 
-@media (min-width: 760px) {
-  .results { grid-template-columns: repeat(3, 1fr); gap: 32px; }
+@media (min-width: 680px) {
+  .results { grid-template-columns: repeat(2, 1fr); gap: 28px 32px; }
   .result { border-top: 2px solid var(--ink); padding: 20px 0 0; }
   .result:last-child { border-bottom: 0; }
+}
+@media (min-width: 1000px) {
+  .results { grid-template-columns: repeat(4, 1fr); gap: 28px; }
+  .result .figure { font-size: clamp(1.7rem, 3.2vw, 2.3rem); }
+  .result .what { font-size: 0.9rem; }
 }
 
 /* ---------- method flow ---------- */

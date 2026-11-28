@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reallocating FMCG trade spend across promotion mechanics | Ayomitan Adesua</title>
+<meta name="description" content="A shelf-tag price cut costs $8.65 in discount to sell a $2.66 unit. A display with no price cut does three and a half times better, at no margin cost.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="wordmark" href="index.html">Ayomitan&nbsp;Adesua</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html#cases">Cases</a>
+      <a href="index.html#method">Method</a>
+      <a href="index.html#about">About</a>
+      <a href="https://github.com/Adesuaayo">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="case-head">
+    <div class="wrap">
+      <p class="backlink"><a href="index.html#cases">&larr; All cases</a></p>
+      <div class="prose">
+        <p class="eyebrow">FMCG trade marketing</p>
+        <h1>Paying $8.65 to sell one more unit of a $2.66 product.</h1>
+        <p class="lede">Trade spend is the second largest line on a consumer goods
+        profit and loss, after the cost of goods itself, and most of it does not pay
+        for itself. This case works out which promotion mechanics earn their money
+        and which are burning it, on data where every discount dollar is visible.</p>
+      </div>
+      <ul class="keyfacts">
+        <li><span class="k">The decision</span>Where next year's trade budget goes across price cuts, displays, circular features and combinations</li>
+        <li><span class="k">Who decides</span>Head of Trade Marketing</li>
+        <li><span class="k">Data</span>524,950 store-product-weeks, 77 stores, 55 products, 156 weeks from 2009 to 2012</li>
+        <li><span class="k">Stack</span>SQL (DuckDB), Python, fixed effects regression, Excel, Power BI</li>
+      </ul>
+      <div class="btn-row" style="margin-top:28px;">
+        <a class="btn" href="https://github.com/Adesuaayo/fmcg-trade-spend-reallocation">Full write-up on GitHub</a>
+        <a class="btn ghost" href="https://github.com/Adesuaayo/fmcg-trade-spend-reallocation/blob/main/07-dashboard/export/trade-spend-dashboard.pdf">Power BI report, 5 pages</a>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="prose body-copy">
+
+        <h2>The budget, and what it buys</h2>
+        <p>Across four categories the retailer gives away <strong>$1.19m a year</strong>
+        in discount, <strong>11.4 percent of gross revenue</strong>, before any fee for a
+        display or a circular is counted. The data records base price alongside shelf
+        price on every row, so that figure is observed rather than modelled. The cost
+        side of this case needs no assumption at all.</p>
+      </div>
+
+      <figure class="shot">
+        <img src="images/case4-page-1.png" width="2000" height="1147" alt="Dashboard page 1: discount by mechanic, and promotion intensity falling over time">
+        <figcaption>Page 1 of 5. Where the budget goes, and the retailer already cutting promotion by a third.</figcaption>
+      </figure>
+
+      <div class="prose body-copy">
+        <h2>Two thirds of the apparent effect is selection</h2>
+        <p>Compare promoted weeks against un-promoted ones and feature plus display looks
+        worth <strong>+352 percent</strong>. That number is mostly an artefact of which
+        products get promoted. Comparing stores against each other inside the same
+        product-week, and each store-product against its own history, it is
+        <strong>+102 percent</strong>.</p>
+
+        <h2>The test that changed the design</h2>
+        <p>The first controlled design looked convincing: display at +53 percent, price
+        cuts collapsing to nothing. Then I ran a placebo on it. If the retailer's choice
+        of where to put a display were unrelated to demand, <em>next</em> week's display
+        could not predict <em>this</em> week's sales.</p>
+        <p>It did, at <strong>+12.6 percent</strong>. A display next week cannot raise
+        sales today, so that coefficient was measuring the retailer putting displays
+        where demand already was. Replacing the store effect with a store-product effect
+        halved it to <strong>+6.6 percent</strong>.</p>
+
+        <p class="pull">It never reached zero, and the report says so. Residual
+        selection flatters display and penalises the price cut, so the true gap between
+        them is narrower than the headline.</p>
+      </div>
+
+      <figure class="shot">
+        <img src="images/case4-page-2.png" width="2000" height="1147" alt="Dashboard page 2: raw comparison against like-for-like, by mechanic">
+        <figcaption>Page 2 of 5. The same four mechanics, before and after the controls.</figcaption>
+      </figure>
+
+      <div class="prose body-copy">
+        <h2>What a unit actually costs</h2>
+        <p>Divide the observed discount by the incremental units the lift implies, and
+        the four mechanics separate sharply.</p>
+        <p>A shelf-tag price cut costs <strong>$8.65</strong> to sell one more unit that
+        retails for <strong>$2.66</strong>. Paying more per extra unit than the unit sells
+        for destroys value whatever the gross margin turns out to be. Display costs
+        <strong>$1.45</strong> against a $2.88 unit.</p>
+        <p>The comparison is conservative, too. A shelf tag is free, so the price cut's
+        cost is fully observed, while display and feature carry a retailer fee that is
+        not in the data at all.</p>
+      </div>
+
+      <figure class="shot">
+        <img src="images/case4-page-3.png" width="2000" height="1147" alt="Dashboard page 3: cost per incremental unit against selling price, and break-even lift">
+        <figcaption>Page 3 of 5. Cost per extra unit, and the lift each mechanic would need to break even.</figcaption>
+      </figure>
+
+      <div class="prose body-copy">
+        <h2>The finding that survives everything</h2>
+        <p>Strip the price cut out and compare like with like. A display carrying
+        <strong>no discount at all</strong> delivers <strong>+27.6 percent</strong>. The
+        price cut, averaging 21.8 percent of shelf price, delivers
+        <strong>+7.9 percent</strong>.</p>
+        <p>Three and a half times the lift, at no cost in margin. This is the most robust
+        result in the case because it depends on no model of the discount: it compares a
+        zero-cost intervention against an expensive one, on the same outcome, under the
+        same design.</p>
+
+        <h2>The recommendation</h2>
+        <p>Convert the 23,578 annual price-cut events into displays with no discount.
+        <strong>+76,649 units</strong>, <strong>$264,331</strong> of discount released,
+        <strong>$355,345</strong> total benefit. Seventy-four percent of that is money not
+        given away rather than volume gained, which is why it barely moves across a 20 to
+        50 percent gross margin range and still returns $341,208 at the worst corner of
+        both confidence intervals.</p>
+        <p>It pays while a display costs under <strong>$15.07 per store-product-week</strong>.
+        Published per-case allowances clear that by more than tenfold; flat end-cap fees
+        do not. That is the one number the data cannot supply, and in the Excel model it
+        is a single editable cell with the break-even shown beside it.</p>
+      </div>
+
+      <figure class="shot">
+        <img src="images/case4-page-4.png" width="2000" height="1147" alt="Dashboard page 4: the conversion scenario with what-if sliders and a sensitivity matrix">
+        <figcaption>Page 4 of 5. The recommendation, with gross margin and display fee as sliders.</figcaption>
+      </figure>
+
+      <div class="prose body-copy">
+        <h2>The uncomfortable finding</h2>
+        <p>At a 35 percent gross margin, <strong>not one of the four mechanics recovers
+        its own discount</strong>. The price cut needs a 72.9 percent lift and delivers
+        7.8. Display, the best of them, needs 61.0 and delivers 42.3.</p>
+        <p>So the real question is not which mechanic pays for itself. It is how much of
+        the discounting is necessary at all, and on this evidence considerably less than
+        is currently being spent.</p>
+
+        <h2>Limitations</h2>
+        <ol>
+          <li>No cost of goods in the data, so gross margin is an assumption tested from 20 to 50 percent. The largest single assumption in the case.</li>
+          <li>No display or circular fee either, which is why that is handled as a break-even rather than a guess.</li>
+          <li>The placebo does not close. Residual selection remains and its direction is known.</li>
+          <li>Circular features run chain-wide, leaving only 198 product-weeks with both a featured and a non-featured store, so those estimates are indicative.</li>
+          <li>Bag snacks returns a price elasticity of +0.23, which is economically impossible, so that category is excluded from every elasticity conclusion rather than reported with a caveat.</li>
+          <li>Two stores carry contradictory price-tier labels. Rather than pick one, both are excluded from tier conclusions only, which costs 2.6 percent of the data.</li>
+          <li>2009 to 2012, one United States retailer, four categories. Not current.</li>
+        </ol>
+        <p>The most plausible rival explanation is that displays get built when extra
+        stock arrives, which would make the effect availability rather than visibility.
+        There is no inventory field, so this data cannot rule it out, and the report says
+        so rather than leaving it for someone else to notice.</p>
+      </div>
+
+      <figure class="shot">
+        <img src="images/case4-page-5.png" width="2000" height="1147" alt="Dashboard page 5: method and limitations">
+        <figcaption>Page 5 of 5. Method and limitations, carried on the report itself.</figcaption>
+      </figure>
+
+      <div class="prose body-copy">
+        <h2>Read more</h2>
+        <ul>
+          <li><a href="https://github.com/Adesuaayo/fmcg-trade-spend-reallocation">The repository</a>, with the SQL warehouse, the pipeline and the Excel model</li>
+          <li><a href="https://github.com/Adesuaayo/fmcg-trade-spend-reallocation/blob/main/08-report/EXECUTIVE-SUMMARY.md">The one-page executive summary</a></li>
+          <li><a href="https://github.com/Adesuaayo/fmcg-trade-spend-reallocation/blob/main/08-report/STAGE-8-RECOMMENDATIONS.md">Ranked recommendations</a>, each with a cost, an owner and a verification metric</li>
+          <li><a href="https://github.com/Adesuaayo/fmcg-trade-spend-reallocation/blob/main/05-notebooks/STAGE-5-CORE-ANALYSIS.md">The core analysis</a>, including the placebo test and what would falsify the finding</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <span>Ayomitan Adesua</span>
+    <span><a href="index.html#cases">All cases</a></span>
+  </div>
+</footer>
+
+</body>
+</html>
