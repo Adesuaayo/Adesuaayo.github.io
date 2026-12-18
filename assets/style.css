@@ -352,3 +352,5 @@ a:focus-visible, .btn:focus-visible, .result:focus-visible {
   .hero-grid .portrait { max-width: 132px; order: -1; }
   .hero-grid { gap: 20px; }
 }
+
+.entry-meta .status { font-weight: 600; color: var(--rust); }
